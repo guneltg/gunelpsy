@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: как вы реагируете на эмоции ребёнка — Гюнель Таибова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:  #FAF6F2;
+  --blush:  #F0E4DA;
+  --blush2: #E6D4C8;
+  --rose:   #C4998A;
+  --rose2:  #A87060;
+  --deep:   #2E1F1A;
+  --mid:    #6B4A40;
+  --line:   #DDD0C8;
+  --sage:   #8FA88A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Mulish', sans-serif;
+  background: var(--cream);
+  color: var(--deep);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── COVER ── */
+#screen-cover {
+  flex: 1;
+  background: var(--blush);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 28px 56px;
+  position: relative;
+  overflow: hidden;
+}
+#screen-cover::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #E6D4C8 0%, transparent 70%);
+  pointer-events: none;
+}
+#screen-cover::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #DDD0C8 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cover-label {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rose2);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.1s forwards;
+}
+.cover-title {
+  font-size: clamp(28px, 7vw, 44px);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  max-width: 500px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.25s forwards;
+}
+.cover-title em { font-style: italic; color: var(--rose2); }
+.cover-sub {
+  font-style: italic;
+  font-size: clamp(14px, 3vw, 17px);
+  color: var(--mid);
+  line-height: 1.65;
+  max-width: 400px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.4s forwards;
+}
+.cover-meta {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s forwards;
+}
+.btn-start {
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  padding: 18px 44px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.6s forwards;
+}
+.btn-start:hover { background: var(--rose2); transform: translateY(-2px); }
+
+/* ── QUIZ ── */
+#screen-quiz { display: none; flex: 1; flex-direction: column; }
+
+.progress-bar {
+  height: 3px;
+  background: var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--rose2);
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.q-wrap {
+  flex: 1;
+  padding: 36px 28px 24px;
+  animation: fadeIn 0.4s ease forwards;
+}
+.q-meta {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 20px;
+}
+.q-text {
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 300;
+  line-height: 1.4;
+  margin-bottom: 28px;
+  color: var(--deep);
+}
+.q-text em { font-style: italic; color: var(--rose2); }
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.answer-btn {
+  background: var(--blush);
+  border: 1.5px solid transparent;
+  padding: 16px 20px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--deep);
+  transition: all 0.2s ease;
+  position: relative;
+}
+.answer-btn:hover {
+  background: var(--blush2);
+  border-color: var(--rose);
+  transform: translateX(4px);
+}
+.answer-btn.selected {
+  background: var(--blush2);
+  border-color: var(--rose2);
+}
+.answer-btn::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  margin-right: 12px;
+  vertical-align: middle;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+.answer-btn:hover::before,
+.answer-btn.selected::before { opacity: 1; }
+
+/* ── RESULT ── */
+#screen-result { display: none; flex: 1; flex-direction: column; animation: fadeIn 0.5s ease forwards; }
+
+.result-hero {
+  padding: 48px 28px 36px;
+  text-align: center;
+}
+.result-type-label {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rose2);
+  margin-bottom: 16px;
+}
+.result-type {
+  font-size: clamp(24px, 6vw, 38px);
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+.result-type em { font-style: italic; color: var(--rose2); }
+.result-tagline {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--mid);
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.result-body {
+  padding: 0 28px 28px;
+}
+
+.result-block {
+  background: var(--blush);
+  padding: 24px 22px;
+  margin-bottom: 2px;
+}
+.result-block-label {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--rose2);
+  margin-bottom: 10px;
+}
+.result-block p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--deep);
+  margin-bottom: 10px;
+}
+.result-block p:last-child { margin-bottom: 0; }
+.result-block em { font-style: italic; color: var(--rose2); }
+
+.result-score {
+  background: var(--blush2);
+  padding: 20px 22px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.score-bar-wrap { flex: 1; }
+.score-label {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 8px;
+}
+.score-bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.score-fill {
+  height: 100%;
+  background: var(--rose2);
+  border-radius: 2px;
+  transition: width 1s ease 0.3s;
+  width: 0%;
+}
+
+/* CTA */
+.result-cta {
+  background: var(--deep);
+  padding: 44px 28px;
+  text-align: center;
+}
+.cta-label {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 16px;
+}
+.cta-title {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.cta-title em { font-style: italic; color: var(--rose); }
+.cta-text {
+  font-style: italic;
+  font-size: 16px;
+  color: #C0A090;
+  line-height: 1.7;
+  max-width: 420px;
+  margin: 0 auto 28px;
+}
+.btn-cta {
+  display: inline-block;
+  background: var(--rose2);
+  color: var(--cream);
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 40px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 16px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.btn-cta:hover { background: var(--rose); transform: translateY(-2px); }
+.btn-retry {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #7A6060;
+  font-family: 'Mulish', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 13px 32px;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+  margin-top: 8px;
+}
+.btn-retry:hover { border-color: var(--rose); color: var(--rose); }
+.cta-handle {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+
+footer {
+  background: var(--deep);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 18px 28px;
+  text-align: center;
+}
+footer p {
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #4A3030;
+  text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .q-wrap { padding: 28px 20px 20px; }
+  .result-body { padding: 0 20px 20px; }
+  .result-hero { padding: 36px 20px 28px; }
+  .result-cta { padding: 36px 20px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ── COVER ── -->
+<div id="screen-cover">
+  <p class="cover-label">Тест от Гюнель Таибовой</p>
+  <h1 class="cover-title">Как вы реагируете на эмоции ребёнка — <em>и что это значит</em></h1>
+  <p class="cover-sub">7 вопросов. Узнайте свой стиль реагирования и что поможет вам и вашему ребёнку прямо сейчас</p>
+  <p class="cover-meta">7 вопросов · 2 минуты</p>
+  <button class="btn-start" onclick="startQuiz()">Начать тест</button>
+</div>
+
+<!-- ── QUIZ ── -->
+<div id="screen-quiz">
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div class="q-wrap" id="q-wrap"></div>
+</div>
+
+<!-- ── RESULT ── -->
+<div id="screen-result">
+  <div class="result-hero" id="result-hero"></div>
+  <div class="result-body" id="result-body"></div>
+  <div class="result-cta">
+    <p class="cta-label">Следующий шаг</p>
+    <h2 class="cta-title">Лекция и <em>62 игры</em> —<br>всё вместе</h2>
+    <p class="cta-text">Лекция «Большие чувства маленького человека» — 1,5 часа о том, как устроены эмоции ребёнка и что с этим делать. Плюс сборник из 62 игр для детей от 2 до 14 лет.</p>
+    <a href="https://aquamarine-pony-2dd019.netlify.app" class="btn-cta">Узнать подробнее — 1 990 ₽</a>
+    <button class="btn-retry" onclick="restart()">Пройти тест заново</button>
+    <p class="cta-handle">@gunel.tg</p>
+  </div>
+  <footer><p>Гюнель Таибова · психолог · @gunel.tg</p></footer>
+</div>
+
+</div><!-- .wrap -->
+
+<script>
+const QUESTIONS = [
+  {
+    text: 'Ребёнок упал и заплакал. Первое, что вы делаете:',
+    answers: [
+      { text: 'Обнимаю, говорю «плачь, я рядом»', score: 4 },
+      { text: 'Говорю «всё хорошо, не плачь» — хочу успокоить', score: 2 },
+      { text: 'Сначала проверяю, серьёзно ли упал, потом реагирую', score: 3 },
+      { text: 'Теряюсь — не знаю, что правильнее', score: 1 },
+    ]
+  },
+  {
+    text: 'Ребёнок в магазине требует игрушку и начинает кричать. Вы:',
+    answers: [
+      { text: 'Выхожу с ним, жду пока успокоится, не покупаю', score: 4 },
+      { text: 'Покупаю — лишь бы прекратил', score: 1 },
+      { text: 'Говорю строго: «Немедленно прекрати»', score: 2 },
+      { text: 'Стараюсь объяснить, почему не куплю — прямо сейчас', score: 3 },
+    ]
+  },
+  {
+    text: 'Ребёнок говорит вам: «Я тебя ненавижу!» Ваша первая реакция:',
+    answers: [
+      { text: 'Обидно, но понимаю — он злится, не я причина', score: 4 },
+      { text: 'Очень обидно, сложно сдержать слёзы или злость', score: 2 },
+      { text: 'Говорю «так нельзя говорить» и объясняю почему', score: 3 },
+      { text: 'Молчу и ухожу — не знаю что ответить', score: 1 },
+    ]
+  },
+  {
+    text: 'Вечером ребёнок устал и капризничает без причины. Вы:',
+    answers: [
+      { text: 'Понимаю — это усталость. Обнимаю, сокращаю требования', score: 4 },
+      { text: 'Раздражаюсь — весь день старался(ась), а он снова', score: 2 },
+      { text: 'Стараюсь отвлечь игрой или мультиком', score: 3 },
+      { text: 'Говорю «хватит», укладываю спать раньше', score: 1 },
+    ]
+  },
+  {
+    text: 'Ребёнок боится темноты и каждую ночь зовёт вас. Вы думаете:',
+    answers: [
+      { text: 'Страх реальный, ему нужна поддержка — иду', score: 4 },
+      { text: 'Надо приучать к самостоятельности — не иду', score: 1 },
+      { text: 'Иногда иду, иногда нет — сам не уверен(а)', score: 2 },
+      { text: 'Иду, но объясняю что бояться нечего', score: 3 },
+    ]
+  },
+  {
+    text: 'Когда ребёнок плачет, что вы чувствуете внутри?',
+    answers: [
+      { text: 'Желание быть рядом и поддержать', score: 4 },
+      { text: 'Тревогу — хочется срочно остановить слёзы', score: 2 },
+      { text: 'Раздражение, особенно если долго', score: 1 },
+      { text: 'По-разному — зависит от ситуации и моего состояния', score: 3 },
+    ]
+  },
+  {
+    text: 'После сложной ситуации с ребёнком вы чаще думаете:',
+    answers: [
+      { text: '«Интересно, что он чувствовал в тот момент»', score: 4 },
+      { text: '«Я опять сорвался(ась) — какой ужас»', score: 2 },
+      { text: '«Нужно объяснить ему, что так нельзя»', score: 3 },
+      { text: '«Не знаю, правильно ли я поступил(а)»', score: 1 },
+    ]
+  },
+];
+
+const RESULTS = [
+  {
+    min: 22, max: 28,
+    type: 'Чуткий родитель',
+    em: 'Вы уже многое чувствуете правильно',
+    tagline: 'Вы умеете быть рядом — и ребёнок это чувствует. Осталось добавить знания, чтобы действовать ещё увереннее.',
+    blocks: [
+      {
+        label: 'Кто вы',
+        text: 'Вы интуитивно понимаете, что за поведением ребёнка стоят чувства, а не злой умысел. Вы стараетесь быть рядом, не обесцениваете переживания. Это очень много — большинство родителей к этому только приходят.',
+      },
+      {
+        label: 'Где есть пространство для роста',
+        text: 'Интуиция — хорошая основа. Но когда понимаешь <em>почему</em> ребёнок реагирует именно так — появляется уверенность. Вы перестаёте сомневаться в своих решениях и действуете спокойно даже в самые трудные моменты.',
+      },
+      {
+        label: 'Что вам даст лекция',
+        text: 'Вы получите подтверждение того, что уже делаете правильно, плюс конкретные техники для ситуаций, где сейчас теряетесь. И 62 игры — чтобы прокачать эмоциональный интеллект ребёнка через игру.',
+      },
+    ],
+    score: 90,
+  },
+  {
+    min: 15, max: 21,
+    type: 'Ищущий родитель',
+    em: 'Вы хотите помочь — и иногда это получается',
+    tagline: 'Вы чувствуете, что что-то важное упускаете — но не совсем понимаете что. Это нормально, и это именно то, что можно изменить.',
+    blocks: [
+      {
+        label: 'Кто вы',
+        text: 'Вы стараетесь, вы думаете о ребёнке, ищете правильные ответы. Иногда получается хорошо, иногда срываетесь или теряетесь. Вы не всегда понимаете, почему одно работает, а другое — нет.',
+      },
+      {
+        label: 'Что происходит',
+        text: 'Без понимания того, как устроен мозг ребёнка в момент эмоции, приходится действовать вслепую. Вы реагируете по ситуации — и это изматывает. <em>Знание даёт опору</em>, которой сейчас не хватает.',
+      },
+      {
+        label: 'Что изменится',
+        text: 'После лекции у вас появится чёткое понимание: что происходит с ребёнком, почему он так себя ведёт и что делать пошагово. Вы перестанете гадать — и начнёте действовать уверенно.',
+      },
+    ],
+    score: 60,
+  },
+  {
+    min: 9, max: 14,
+    type: 'Родитель на грани',
+    em: 'Вы выживаете — и это честно',
+    tagline: 'Эмоции ребёнка вас переполняют, потому что никто не объяснил вам, что с ними делать. Это не ваша вина.',
+    blocks: [
+      {
+        label: 'Кто вы',
+        text: 'Вы часто реагируете импульсивно — и потом жалеете. Слёзы и крики ребёнка вызывают в вас тревогу или раздражение, хочется чтобы это просто прекратилось. Иногда вы чувствуете, что не справляетесь.',
+      },
+      {
+        label: 'Почему так происходит',
+        text: 'Это не проблема характера. Это отсутствие инструментов. Когда не знаешь, что стоит за поведением ребёнка — мозг сам уходит в режим «опасность». <em>Вы реагируете так, как умеете</em> — и это можно изменить.',
+      },
+      {
+        label: 'С чего начать',
+        text: 'Начните с понимания — почему ребёнок так себя ведёт и что происходит в его мозге. Это снимает часть напряжения сразу. Лекция создана именно для этого — только знания и конкретные шаги.',
+      },
+    ],
+    score: 35,
+  },
+  {
+    min: 1, max: 8,
+    type: 'Растерянный родитель',
+    em: 'Вы не знаете что делать — и притворяетесь что знаете',
+    tagline: 'Вы действуете так, как вас воспитывали. Но что-то подсказывает: должно быть иначе. Это важный сигнал.',
+    blocks: [
+      {
+        label: 'Кто вы',
+        text: 'В трудные моменты вы либо жёстко реагируете, либо уходите — потому что не знаете середины. Вас так воспитывали, и это единственная модель, которую вы знаете изнутри.',
+      },
+      {
+        label: 'Важное',
+        text: 'То, что вы прошли этот тест — уже говорит о многом. Вы хотите иначе. <em>Это главное</em>. Новые реакции — это навык, который тренируется. Не характер и не судьба.',
+      },
+      {
+        label: 'Что даст лекция',
+        text: 'Лекция — это старт с чистого листа. Вы поймёте, как устроены эмоции ребёнка, почему старые методы не работают и получите конкретный маршрут: что говорить, что делать, как выстраивать контакт.',
+      },
+    ],
+    score: 20,
+  },
+];
+
+let current = 0;
+let scores = [];
+let answers = [];
+
+function startQuiz() {
+  document.getElementById('screen-cover').style.display = 'none';
+  const quiz = document.getElementById('screen-quiz');
+  quiz.style.display = 'flex';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  const wrap = document.getElementById('q-wrap');
+  wrap.style.animation = 'none';
+  wrap.offsetHeight;
+  wrap.style.animation = 'fadeIn 0.35s ease forwards';
+
+  const pct = (current / QUESTIONS.length) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+
+  // Shuffle answers
+  const shuffled = [...q.answers].sort(() => Math.random() - 0.5);
+
+  wrap.innerHTML = `
+    <p class="q-meta">Вопрос ${current + 1} из ${QUESTIONS.length}</p>
+    <h2 class="q-text">${q.text}</h2>
+    <div class="answers">
+      ${shuffled.map((a, i) => `
+        <button class="answer-btn" onclick="selectAnswer(${q.answers.indexOf(a)}, this)">
+          ${a.text}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function selectAnswer(originalIndex, btn) {
+  document.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  const score = QUESTIONS[current].answers[originalIndex].score;
+  scores[current] = score;
+
+  setTimeout(() => {
+    current++;
+    if (current < QUESTIONS.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 320);
+}
+
+function showResult() {
+  document.getElementById('screen-quiz').style.display = 'none';
+  const resultScreen = document.getElementById('screen-result');
+  resultScreen.style.display = 'flex';
+
+  const total = scores.reduce((a, b) => a + b, 0);
+  const result = RESULTS.find(r => total >= r.min && total <= r.max) || RESULTS[2];
+
+  // Hero
+  document.getElementById('result-hero').innerHTML = `
+    <p class="result-type-label">Ваш тип</p>
+    <h2 class="result-type">${result.type}<br><em>${result.em}</em></h2>
+    <p class="result-tagline">${result.tagline}</p>
+  `;
+
+  // Blocks
+  let bodyHTML = '';
+
+  // Score bar
+  bodyHTML += `
+    <div class="result-score">
+      <div class="score-bar-wrap">
+        <p class="score-label">Уровень эмоционального контакта</p>
+        <div class="score-bar"><div class="score-fill" id="score-fill"></div></div>
+      </div>
+    </div>
+  `;
+
+  result.blocks.forEach(b => {
+    bodyHTML += `
+      <div class="result-block">
+        <p class="result-block-label">${b.label}</p>
+        <p>${b.text}</p>
+      </div>
+    `;
+  });
+
+  document.getElementById('result-body').innerHTML = bodyHTML;
+
+  // Animate score bar
+  setTimeout(() => {
+    const fill = document.getElementById('score-fill');
+    if (fill) fill.style.width = result.score + '%';
+  }, 300);
+
+  resultScreen.scrollIntoView({ behavior: 'smooth' });
+}
+
+function restart() {
+  current = 0;
+  scores = [];
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'flex';
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
